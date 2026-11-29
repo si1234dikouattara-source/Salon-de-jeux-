@@ -3,75 +3,254 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Salon de Jeux</title>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;
- font-family:Arial,sans-serif;
- background:linear-gradient(135deg,#101044,#30106b,#071c43);
- color:white;text-align:center;
+margin:0;
+background:linear-gradient(140deg,#09092e,#27105b,#080d35);
+color:white;font-family:Arial,sans-serif;text-align:center
 }
-header{padding:30px 15px}
-h1{font-size:34px;color:#ffdf42}
-header p{color:#d9d9ff}
-.coins{background:#ffdf42;color:#222;padding:12px;border-radius:25px;display:inline-block;font-weight:bold}
-.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:15px;padding:15px;max-width:850px;margin:auto}
-.game{background:#ffffff18;border:2px solid #ffffff35;border-radius:18px;padding:22px 10px;cursor:pointer}
-.game:active{transform:scale(.96)}
+header{padding:25px 10px}
+h1{font-size:38px;color:#ffdc36;text-shadow:0 3px 12px #ff8800}
+header p{color:#ddd}
+.coins{
+display:inline-block;background:#34265e;padding:12px 22px;
+border-radius:25px;color:#ffdf39;font-weight:bold
+}
+.games{
+display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+gap:13px;padding:12px;max-width:950px;margin:auto
+}
+.game{
+border:2px solid #8064ff;background:#ffffff15;
+border-radius:18px;padding:17px 8px
+}
+.game:nth-child(1){border-color:#56e64a}
+.game:nth-child(2){border-color:#d65cff}
+.game:nth-child(3){border-color:#28cfff}
+.game:nth-child(4){border-color:#ff8a25}
+.game:nth-child(5){border-color:#ff398c}
 .emoji{font-size:48px}
-.game h2{font-size:19px}
-button{background:#ffdf42;border:0;padding:13px 22px;border-radius:25px;font-weight:bold;cursor:pointer}
-#play{margin:20px;padding:20px;background:#ffffff18;border-radius:20px;max-width:500px;margin-inline:auto}
+.game h3{font-size:19px}
+button{
+background:#ffdc36;color:#24134b;border:0;border-radius:12px;
+padding:12px 18px;font-weight:bold;font-size:16px;
+cursor:pointer;margin:5px
+}
+button:active{transform:scale(.95)}
+#play{
+margin:20px auto;padding:20px;background:#ffffff15;
+border:1px solid #8064ff;border-radius:20px;
+max-width:600px;min-height:180px
+}
+#play button{margin:7px}
+input{
+padding:12px;border-radius:10px;border:0;
+width:85%;max-width:250px
+}
 footer{padding:25px;color:#aaa}
 </style>
 </head>
 <body>
+
 <header>
 <h1>🎮 SALON DE JEUX</h1>
-<p>Bienvenue dans ton univers du divertissement !</p>
+<p>🌟 L'univers du divertissement ! 🌟</p>
 <div class="coins">🪙 <span id="coins">0</span> pièces</div>
 </header>
 
-<h2>🌟 CHOISIS TON JEU</h2>
+<h2>🏆 CHOISIS TON JEU</h2>
+
 <div class="games">
-<div class="game" onclick="start('Aventure')"><div class="emoji">🏃</div><h2>Aventure</h2><p>Explore et gagne !</p></div>
-<div class="game" onclick="start('Quiz')"><div class="emoji">🧠</div><h2>Quiz intelligent</h2><p>Teste ton savoir !</p></div>
-<div class="game" onclick="start('Maths')"><div class="emoji">🔢</div><h2>Math Challenge</h2><p>Défie ton cerveau !</p></div>
-<div class="game" onclick="start('Course')"><div class="emoji">🏎️</div><h2>Course folle</h2><p>À toute vitesse !</p></div>
-<div class="game" onclick="start('Puzzle')"><div class="emoji">🧩</div><h2>Casse-tête</h2><p>Résous les défis !</p></div>
+
+<div class="game">
+<div class="emoji">🏃</div>
+<h3>Aventure</h3>
+<p>Explore le monde !</p>
+<button onclick="adventure()">JOUER</button>
+</div>
+
+<div class="game">
+<div class="emoji">🧠</div>
+<h3>Quiz intelligent</h3>
+<p>Teste ton savoir !</p>
+<button onclick="quiz()">JOUER</button>
+</div>
+
+<div class="game">
+<div class="emoji">🔢</div>
+<h3>Math Challenge</h3>
+<p>Défie ton cerveau !</p>
+<button onclick="math()">JOUER</button>
+</div>
+
+<div class="game">
+<div class="emoji">🏎️</div>
+<h3>Course folle</h3>
+<p>Évite les obstacles !</p>
+<button onclick="race()">JOUER</button>
+</div>
+
+<div class="game">
+<div class="emoji">🧩</div>
+<h3>Casse-tête</h3>
+<p>Résous le défi !</p>
+<button onclick="puzzle()">JOUER</button>
+</div>
+
 </div>
 
 <div id="play">
-<h2>🎯 Prêt à jouer ?</h2>
-<p>Choisis un jeu pour commencer.</p>
+<h2>🎯 Bienvenue au salon !</h2>
+<p>Choisis un jeu et amuse-toi !</p>
 </div>
 
-<footer>© 2026 Salon de Jeux - Amuse-toi intelligemment !</footer>
+<footer>© 2026 SALON DE JEUX | Amuse-toi intelligemment !</footer>
 
 <script>
 let coins=0;
-function start(game){
- let area=document.getElementById('play');
- if(game==='Maths'){
- area.innerHTML='<h2>🔢 Math Challenge</h2><p>Combien font 8 × 7 ?</p><button onclick="answer(56)">56</button> <button onclick="answer(54)">54</button> <button onclick="answer(48)">48</button>';
- }else if(game==='Quiz'){
- area.innerHTML='<h2>🧠 Quiz intelligent</h2><p>Quelle est la capitale de la Côte d’Ivoire ?</p><button onclick="answer(1)">Yamoussoukro</button> <button onclick="answer(2)">Abidjan</button> <button onclick="answer(3)">Bouaké</button>';
- }else{
- area.innerHTML='<h2>🎮 '+game+'</h2><p>Ce jeu arrive bientôt !</p><button onclick="start(\'Maths\')">Jouer aux maths</button>';
- }
+let question=0;
+let answer=0;
+let timer=null;
+
+function reward(){
+coins+=10;
+document.getElementById("coins").textContent=coins;
 }
-function answer(n){
- if(n===56||n===1){
- coins+=10;
- document.getElementById('coins').textContent=coins;
- alert('Bravo ! Tu gagnes 10 pièces 🪙');
- }else{
- alert('Essaie encore ! 💪');
- }
+
+function show(html){
+document.getElementById("play").innerHTML=html;
+}
+
+function win(message){
+reward();
+show("<h2>🎉 BRAVO !</h2><p>"+message+"</p><p>🪙 +10 pièces !</p><button onclick='home()'>MENU PRINCIPAL</button>");
+}
+
+function home(){
+clearTimeout(timer);
+show("<h2>🎮 Bienvenue !</h2><p>Choisis un jeu pour continuer.</p>");
+}
+
+// AVENTURE
+function adventure(){
+clearTimeout(timer);
+show(`
+<h2>🏃 GRANDE AVENTURE</h2>
+<p>Tu es devant une forêt mystérieuse !</p>
+<p>Quel chemin choisis-tu ?</p>
+<button onclick="path(1)">🌳 Forêt</button>
+<button onclick="path(2)">⛰️ Montagne</button>
+<button onclick="path(3)">🏝️ Île</button>
+`);
+}
+
+function path(n){
+let places=["la forêt magique","la montagne dorée","l'île mystérieuse"];
+show("<h2>🗺️ EXPLORATION</h2><p>Tu explores "+places[n-1]+"...</p><button onclick='adventureWin()'>Continuer</button>");
+}
+
+function adventureWin(){
+win("Tu as trouvé un trésor caché ! 💎");
+}
+
+// QUIZ
+let questions=[
+["Quelle est la capitale de la Côte d'Ivoire ?",["Yamoussoukro","Abidjan","Bouaké"],0],
+["Combien font 5 × 6 ?",["25","30","35"],1],
+["Quelle planète est appelée planète rouge ?",["Mars","Terre","Vénus"],0],
+["Combien de jours y a-t-il dans une semaine ?",["5","6","7"],2],
+["Quel animal est le roi de la jungle ?",["Lion","Zèbre","Lapin"],0]
+];
+
+function quiz(){
+clearTimeout(timer);
+question=Math.floor(Math.random()*questions.length);
+let q=questions[question];
+show("<h2>🧠 QUIZ INTELLIGENT</h2><p>"+q[0]+"</p>"+
+q[1].map((a,i)=>"<button onclick='checkQuiz("+i+")'>"+a+"</button>").join(""));
+}
+
+function checkQuiz(n){
+if(n===questions[question][2]){
+win("Bonne réponse ! Tu es un champion !");
+}else{
+show("<h2>❌ PAS CETTE FOIS !</h2><p>Continue à apprendre !</p><button onclick='quiz()'>Réessayer</button>");
+}
+}
+
+// MATHS
+function math(){
+clearTimeout(timer);
+let a=Math.floor(Math.random()*12)+1;
+let b=Math.floor(Math.random()*12)+1;
+let op=Math.random()>.5?"×":"+";
+answer=op==="×"?a*b:a+b;
+let choices=[answer,answer+2,Math.max(0,answer-3)];
+choices.sort(()=>Math.random()-.5);
+show("<h2>🔢 MATH CHALLENGE</h2><p>Combien font "+a+" "+op+" "+b+" ?</p>"+
+choices.map(x=>"<button onclick='checkMath("+x+")'>"+x+"</button>").join(""));
+}
+
+function checkMath(n){
+if(n===answer){
+win("Excellent calcul ! 💪");
+}else{
+show("<h2>❌ MAUVAISE RÉPONSE</h2><p>Essaie encore !</p><button onclick='math()'>Nouvelle question</button>");
+}
+}
+
+// COURSE
+function race(){
+clearTimeout(timer);
+show(`
+<h2>🏎️ COURSE FOLLE</h2>
+<p>Ta voiture roule sur la piste !</p>
+<div style="font-size:65px">🏎️</div>
+<p>Appuie vite sur ACCÉLÉRER avant la fin !</p>
+<button onclick="accelerate()">🚀 ACCÉLÉRER</button>
+<p id="racemsg">Prêt ?</p>
+`);
+timer=setTimeout(()=>{
+let m=document.getElementById("racemsg");
+if(m)m.innerHTML="⌛ Trop tard ! Réessaie !";
+},5000);
+}
+
+function accelerate(){
+clearTimeout(timer);
+win("🏁 Tu as franchi la ligne d'arrivée !");
+}
+
+// CASSE-TÊTE
+function puzzle(){
+clearTimeout(timer);
+let words=["SOLEIL","ECOLE","BANANE","PLANETE","JARDIN"];
+let word=words[Math.floor(Math.random()*words.length)];
+let mixed=word.split("").sort(()=>Math.random()-.5).join("");
+show(`
+<h2>🧩 CASSE-TÊTE</h2>
+<p>Remets les lettres dans l'ordre :</p>
+<h1>${mixed}</h1>
+<input id="guess" placeholder="Ta réponse">
+<br>
+<button onclick="checkPuzzle('${word}')">VALIDER</button>
+`);
+}
+
+function checkPuzzle(word){
+let val=document.getElementById("guess").value.trim().toUpperCase();
+if(val===word){
+win("Bravo ! Tu as résolu le puzzle !");
+}else{
+show("<h2>❌ ESSAIE ENCORE !</h2><button onclick='puzzle()'>Nouveau puzzle</button>");
+}
 }
 </script>
+
 </body>
 </html>
+
 
