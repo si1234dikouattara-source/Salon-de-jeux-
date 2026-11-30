@@ -1,95 +1,208 @@
-let questions=[
-["Quelle est la capitale de la Côte d'Ivoire ?",["Yamoussoukro","Abidjan","Bouaké"],0],
-["Combien font 5 × 6 ?",["25","30","35"],1],
-["Quelle planète est appelée planète rouge ?",["Mars","Terre","Vénus"],0],
-["Combien de jours y a-t-il dans une semaine ?",["5","6","7"],2],
-["Quel animal est le roi de la jungle ?",["Lion","Zèbre","Lapin"],0]
-];
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#6c4cf5"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<title>Salon de jeux</title>
+<style>
+:root{--bg:#f6f4ff;--fg:#1d1b2e;--card:#fff;--muted:#6b6880;--ac:#6c4cf5;--ok:#1f9d55;--line:#e1ddf5;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15131f;--fg:#efedfa;--card:#211e32;--muted:#9a96b3;--ac:#9a82ff;--ok:#4cd68a;--line:#35314d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#15131f;--fg:#efedfa;--card:#211e32;--muted:#9a96b3;--ac:#9a82ff;--ok:#4cd68a;--line:#35314d;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:640px;margin:0 auto;padding:20px 16px 40px}
+h1{margin:0 0 4px;font-size:28px}
+p.sub{margin:0 0 20px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:center;cursor:pointer;color:inherit;font:inherit}
+.card:hover{border-color:var(--ac)}
+.card b{display:block;font-size:34px}
+.card span{font-weight:600}
+.card small{display:block;color:var(--muted)}
+button.btn{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:10px 16px;font:inherit;font-weight:600;cursor:pointer}
+button.ghost{background:none;color:var(--ac);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font:inherit;cursor:pointer;margin-bottom:14px}
+section{display:none}
+section.on{display:block}
+.info{min-height:28px;font-weight:600;margin:10px 0}
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:300px}
+.board button,.mem button{aspect-ratio:1;font-size:36px;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:12px;cursor:pointer}
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:340px}
+.mem button.done{background:var(--ok);border-color:var(--ok)}
+#rx{height:160px;border-radius:16px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:20px;color:#fff;background:var(--ac);cursor:pointer;user-select:none}
+canvas{background:var(--card);border:1px solid var(--line);border-radius:12px;max-width:100%;touch-action:none}
+input{font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--fg);width:120px}
+.pad{display:grid;grid-template-columns:repeat(3,56px);gap:6px;margin-top:10px}
+.pad button{height:56px;font-size:22px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--fg)}
+.c4{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;max-width:340px;background:var(--ac);padding:6px;border-radius:12px}.c4 button{aspect-ratio:1;border-radius:50%;border:0;background:var(--bg);cursor:pointer}.c4 .r{background:#e5484d}.c4 .y{background:#f5c518}
+.duel{display:grid;grid-template-columns:1fr 1fr;gap:10px}.duel button{height:130px;font-size:22px;font-weight:700;border-radius:16px;border:0;color:#fff;cursor:pointer}#d1{background:#e5484d}#d2{background:#3b82f6}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row button{font-size:42px;padding:12px 20px;border-radius:14px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+body{-webkit-tap-highlight-color:transparent;touch-action:manipulation}button{touch-action:manipulation;user-select:none}input[type=checkbox]{width:auto}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:8px 0 12px;z-index:5}.bar button{background:var(--card);border:1px solid var(--line);color:var(--fg);border-radius:10px;padding:6px 10px;font:inherit;cursor:pointer}
+#lring{position:relative;width:300px;height:300px;margin:10px auto;max-width:100%}.lc{position:absolute;width:20px;height:20px;border-radius:50%;background:var(--card);border:1px solid var(--line);transform:translate(-50%,-50%)}.lp{position:absolute;width:16px;height:16px;border-radius:50%;transform:translate(-50%,-50%);border:2px solid #fff;box-shadow:0 0 0 1px #0006}
+footer{margin-top:30px;color:var(--muted);font-size:13px;text-align:center}
+</style>
+</head>
+<body>
+<main>
+<header class="bar"><button id="bh">🏠</button><b>🎮 Salon de jeux</b><span><button id="bm">🎵 Off</button> <button id="bs">🔊</button></span></header>
+<section id="home" class="on">
+<h1>🎮 Salon de jeux</h1>
+<p class="sub">Choisis un mini-jeu et amuse-toi !</p>
+<div class="grid">
+<button class="card" data-g="ttt"><b>❌⭕</b><span>Morpion</span><small>Contre l’ordi</small></button>
+<button class="card" data-g="mem"><b>🧠</b><span>Memory</span><small>Trouve les paires</small></button>
+<button class="card" data-g="num"><b>🔢</b><span>Plus ou moins</span><small>Devine le nombre</small></button>
+<button class="card" data-g="rxg"><b>⚡</b><span>Réflexes</span><small>Clique vite</small></button>
+<button class="card" data-g="snk"><b>🐍</b><span>Snake</span><small>1 joueur</small></button>
+<button class="card" data-g="c4"><b>🔴🟡</b><span>Puissance 4</span><small>2 joueurs</small></button>
+<button class="card" data-g="rps"><b>✊✋✌️</b><span>Pierre-feuille-ciseaux</span><small>1 joueur</small></button>
+<button class="card" data-g="duel"><b>👆👆</b><span>Duel de clics</span><small>2 joueurs</small></button>
+<button class="card" data-g="mole"><b>🐹</b><span>Taupe</span><small>1 joueur</small></button>
+<button class="card" data-g="ludo"><b>🎲</b><span>Petits chevaux</span><small>2 à 4 joueurs</small></button>
+</div>
+<footer>Ajoute tes propres jeux dans ce dépôt ✨</footer>
+</section>
 
-function quiz(){
-clearTimeout(timer);
-question=Math.floor(Math.random()*questions.length);
-let q=questions[question];
-show("<h2>🧠 QUIZ INTELLIGENT</h2><p>"+q[0]+"</p>"+
-q[1].map((a,i)=>"<button onclick='checkQuiz("+i+")'>"+a+"</button>").join(""));
-}
+<section id="ttt"><button class="ghost back">← Retour</button><h2>Morpion</h2><label><input type="checkbox" id="t2"> 2 joueurs</label><div class="info" id="tinfo"></div><div class="board" id="tb"></div><p><button class="btn" id="tr">Rejouer</button></p></section>
 
-function checkQuiz(n){
-if(n===questions[question][2]){
-win("Bonne réponse ! Tu es un champion !");
-}else{
-show("<h2>❌ PAS CETTE FOIS !</h2><p>Continue à apprendre !</p><button onclick='quiz()'>Réessayer</button>");
-}
-}
+<section id="mem"><button class="ghost back">← Retour</button><h2>Memory</h2><div class="info" id="minfo"></div><div class="mem" id="mb"></div><p><button class="btn" id="mr">Rejouer</button></p></section>
 
-// MATHS
-function math(){
-clearTimeout(timer);
-let a=Math.floor(Math.random()*12)+1;
-let b=Math.floor(Math.random()*12)+1;
-let op=Math.random()>.5?"×":"+";
-answer=op==="×"?a*b:a+b;
-let choices=[answer,answer+2,Math.max(0,answer-3)];
-choices.sort(()=>Math.random()-.5);
-show("<h2>🔢 MATH CHALLENGE</h2><p>Combien font "+a+" "+op+" "+b+" ?</p>"+
-choices.map(x=>"<button onclick='checkMath("+x+")'>"+x+"</button>").join(""));
-}
+<section id="num"><button class="ghost back">← Retour</button><h2>Plus ou moins</h2><p>Un nombre entre 1 et 100 est caché.</p><input id="ni" type="number" inputmode="numeric" min="1" max="100"> <button class="btn" id="ng">Valider</button><div class="info" id="ninfo"></div><button class="ghost" id="nr">Nouvelle partie</button></section>
 
-function checkMath(n){
-if(n===answer){
-win("Excellent calcul ! 💪");
-}else{
-show("<h2>❌ MAUVAISE RÉPONSE</h2><p>Essaie encore !</p><button onclick='math()'>Nouvelle question</button>");
-}
-}
+<section id="rxg"><button class="ghost back">← Retour</button><h2>Réflexes</h2><div id="rx"></div><div class="info" id="rinfo"></div></section>
 
-// COURSE
-function race(){
-clearTimeout(timer);
-show(`
-<h2>🏎️ COURSE FOLLE</h2>
-<p>Ta voiture roule sur la piste !</p>
-<div style="font-size:65px">🏎️</div>
-<p>Appuie vite sur ACCÉLÉRER avant la fin !</p>
-<button onclick="accelerate()">🚀 ACCÉLÉRER</button>
-<p id="racemsg">Prêt ?</p>
-`);
-timer=setTimeout(()=>{
-let m=document.getElementById("racemsg");
-if(m)m.innerHTML="⌛ Trop tard ! Réessaie !";
-},5000);
-}
+<section id="snk"><button class="ghost back">← Retour</button><h2>Snake</h2><label>Vitesse <select class="spd"><option value="0">Lent</option><option value="1" selected>Normal</option><option value="2">Rapide</option></select></label><div class="info" id="sinfo">Score : 0</div><canvas id="sc" width="280" height="280"></canvas><div class="pad"><span></span><button data-d="u">↑</button><span></span><button data-d="l">←</button><button data-d="d">↓</button><button data-d="r">→</button></div><p><button class="btn" id="sr">Rejouer</button></p></section>
+<section id="c4"><button class="ghost back">← Retour</button><h2>Puissance 4</h2><div class="info" id="cinfo"></div><div class="c4" id="cb"></div><p><button class="btn" id="cr">Rejouer</button></p></section>
 
-function accelerate(){
-clearTimeout(timer);
-win("🏁 Tu as franchi la ligne d'arrivée !");
-}
+<section id="rps"><button class="ghost back">← Retour</button><h2>Pierre-feuille-ciseaux</h2><div class="row"><button data-p="0">✊</button><button data-p="1">✋</button><button data-p="2">✌️</button></div><div class="info" id="pinfo"></div><div id="pscore"></div></section>
 
-// CASSE-TÊTE
-function puzzle(){
-clearTimeout(timer);
-let words=["SOLEIL","ECOLE","BANANE","PLANETE","JARDIN"];
-let word=words[Math.floor(Math.random()*words.length)];
-let mixed=word.split("").sort(()=>Math.random()-.5).join("");
-show(`
-<h2>🧩 CASSE-TÊTE</h2>
-<p>Remets les lettres dans l'ordre :</p>
-<h1>${mixed}</h1>
-<input id="guess" placeholder="Ta réponse">
-<br>
-<button onclick="checkPuzzle('${word}')">VALIDER</button>
-`);
-}
+<section id="duel"><button class="ghost back">← Retour</button><h2>Duel de clics</h2><p>Deux joueurs sur le même écran : 10 secondes pour taper le plus vite !</p><div class="duel"><button id="d1"></button><button id="d2"></button></div><div class="info" id="dinfo"></div><button class="btn" id="dgo">Départ</button></section>
 
-function checkPuzzle(word){
-let val=document.getElementById("guess").value.trim().toUpperCase();
-if(val===word){
-win("Bravo ! Tu as résolu le puzzle !");
-}else{
-show("<h2>❌ ESSAIE ENCORE !</h2><button onclick='puzzle()'>Nouveau puzzle</button>");
-}
-}
-</script>
+<section id="mole"><button class="ghost back">← Retour</button><h2>Taupe</h2><label>Vitesse <select class="spd"><option value="0">Lent</option><option value="1" selected>Normal</option><option value="2">Rapide</option></select></label><div class="info" id="winfo"></div><div class="board" id="wb"></div><p><button class="btn" id="wr">Rejouer</button></p></section>
+<section id="ludo"><button class="ghost back">← Retour</button><h2>Petits chevaux (Ludo)</h2><label>Joueurs <select id="ln"><option>2</option><option selected>3</option><option>4</option></select></label><p style="color:var(--muted);margin:6px 0">Un 6 fait sortir un pion et rejouer. Chaque pion fait un tour complet. Tomber sur un adversaire le renvoie à la base.</p><div id="lring"></div><div class="info" id="linfo"></div><div class="row" id="lact"></div><p><button class="btn" id="ldice">🎲 Lancer le dé</button> <button class="ghost" id="lr">Rejouer</button></p><div id="lst"></div></section>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const on=g=>{document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===g));clearInterval(sT);clearInterval(xT);if(g==="ttt")tInit();if(g==="mem")mInit();if(g==="num")nInit();if(g==="rxg")rInit();if(g==="snk")sInit();if(g==="c4")cInit();if(g==="rps")pInit();if(g==="duel")dInit();if(g==="mole")wInit();if(g==="ludo")lInit();window.scrollTo(0,0)};
+document.querySelectorAll(".card").forEach(c=>c.onclick=()=>go(c.dataset.g));
+document.querySelectorAll(".back").forEach(b=>b.onclick=()=>go("home"));
 
-</body>
-</html>
+/* Morpion */
+let tb,tOver;
+const L=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+const win=(b,p)=>L.some(l=>l.every(i=>b[i]===p));
+function tInit(){tb=Array(9).fill("");tOver=false;t2=$("#t2").checked;t2p="❌";$("#tinfo").textContent=t2?"Tour de ❌":"À toi (❌)";tDraw()}
+function tDraw(){$("#tb").innerHTML="";tb.forEach((v,i)=>{const b=document.createElement("button");b.textContent=v;b.onclick=()=>tPlay(i);$("#tb").appendChild(b)})}
+function tEnd(){if(win(tb,"❌")){$("#tinfo").textContent=t2?"❌ a gagné ! 🎉":"Bravo, tu as gagné ! 🎉";return tOver=true}
+if(win(tb,"⭕")){$("#tinfo").textContent=t2?"⭕ a gagné ! 🎉":"L’ordi a gagné 🤖";return tOver=true}
+if(tb.every(x=>x)){$("#tinfo").textContent="Match nul";return tOver=true}return false}
+function tPlay(i){if(tOver||tb[i])return;if(t2){tb[i]=t2p;t2p=t2p==="❌"?"⭕":"❌";if(!tEnd())$("#tinfo").textContent="Tour de "+t2p;return tDraw()}tb[i]="❌";if(!tEnd()){
+const free=tb.map((v,k)=>v?-1:k).filter(k=>k>=0);
+const f=p=>free.find(k=>{tb[k]=p;const w=win(tb,p);tb[k]="";return w});
+let m=f("⭕");if(m===undefined)m=f("❌");if(m===undefined)m=tb[4]?free[Math.floor(Math.random()*free.length)]:4;
+tb[m]="⭕";tEnd()}tDraw()}
+$("#tr").onclick=tInit;
+
+/* Memory */
+let mc,mo=[],mm,mlock;
+function mInit(){const e=["🍎","🐱","🚀","🎲","🌈","🎸","🍕","👾"];mc=[...e,...e].sort(()=>Math.random()-.5).map(v=>({v,s:false,d:false}));mo=[];mm=0;mlock=false;mDraw();$("#minfo").textContent="Coups : 0"}
+function mDraw(){$("#mb").innerHTML="";mc.forEach((c,i)=>{const b=document.createElement("button");b.textContent=c.s||c.d?c.v:"❔";if(c.d)b.className="done";b.onclick=()=>mFlip(i);$("#mb").appendChild(b)})}
+function mFlip(i){const c=mc[i];if(mlock||c.s||c.d)return;c.s=true;mo.push(i);mDraw();
+if(mo.length===2){mm++;$("#minfo").textContent="Coups : "+mm;const[a,b]=mo;
+if(mc[a].v===mc[b].v){mc[a].d=mc[b].d=true;mc[a].s=mc[b].s=false;mo=[];mDraw();if(mc.every(x=>x.d))$("#minfo").textContent="Gagné en "+mm+" coups ! 🎉"}
+else{mlock=true;setTimeout(()=>{mc[a].s=mc[b].s=false;mo=[];mlock=false;mDraw()},800)}}}
+$("#mr").onclick=mInit;
+
+/* Plus ou moins */
+let ns,nn;
+function nInit(){ns=1+Math.floor(Math.random()*100);nn=0;$("#ni").value="";$("#ninfo").textContent=""}
+function nGo(){const v=+$("#ni").value;if(!v)return;nn++;const i=$("#ninfo");
+i.textContent=v===ns?"Trouvé en "+nn+" essais ! 🎉":v<ns?"Plus grand ⬆️ ("+nn+" essais)":"Plus petit ⬇️ ("+nn+" essais)";$("#ni").value=""}
+$("#ng").onclick=nGo;$("#ni").onkeydown=e=>{if(e.key==="Enter")nGo()};$("#nr").onclick=nInit;
+
+/* Réflexes */
+let rS,rT,rBox;
+function rInit(){rBox=document.querySelector("div#rx");rS=0;rBox.style.background="";rBox.textContent="Clique pour commencer";$("#rinfo").textContent=""}
+document.addEventListener("click",e=>{if(e.target!==document.querySelector("div#rx"))return;const b=e.target;
+if(rS===0){rS=1;b.style.background="#d93a3a";b.textContent="Attends le vert…";rT=setTimeout(()=>{rS=2;b.style.background="#1f9d55";b.textContent="CLIQUE !";rT=performance.now()},1000+Math.random()*2500)}
+else if(rS===1){clearTimeout(rT);rS=0;b.style.background="";b.textContent="Trop tôt ! Recommence";}
+else{const t=Math.round(performance.now()-rT);rS=0;b.style.background="";b.textContent="Rejouer";$("#rinfo").textContent="Ton temps : "+t+" ms · 🏆 "+best("rx",t,1)+" ms"}});
+
+/* Snake */
+let sT,sn,sd,sf,sc,sx;
+function sInit(){clearInterval(sT);sn=[{x:7,y:7}];sd="r";sc=0;sf={x:3,y:3};$("#sinfo").textContent="Score : 0";sDraw();sT=setInterval(sStep,[260,190,130][lv])}
+function sStep(){const h={...sn[0]};if(sd==="r")h.x++;if(sd==="l")h.x--;if(sd==="u")h.y--;if(sd==="d")h.y++;
+if(h.x<0||h.y<0||h.x>13||h.y>13||sn.some(p=>p.x===h.x&&p.y===h.y)){clearInterval(sT);$("#sinfo").textContent="Perdu ! Score : "+sc+" · 🏆 "+best("snk",sc);return}
+sn.unshift(h);if(h.x===sf.x&&h.y===sf.y){sc++;$("#sinfo").textContent="Score : "+sc;do{sf={x:Math.floor(Math.random()*14),y:Math.floor(Math.random()*14)}}while(sn.some(p=>p.x===sf.x&&p.y===sf.y))}else sn.pop();sDraw()}
+function sDraw(){const c=$("#sc").getContext("2d");c.clearRect(0,0,280,280);c.fillStyle="#e5484d";c.fillRect(sf.x*20+2,sf.y*20+2,16,16);c.fillStyle="#6c4cf5";sn.forEach(p=>c.fillRect(p.x*20+1,p.y*20+1,18,18))}
+const opp={u:"d",d:"u",l:"r",r:"l"};
+const sDir=d=>{if(d!==opp[sd])sd=d};
+document.querySelectorAll(".pad button").forEach(b=>b.onclick=()=>sDir(b.dataset.d));
+document.addEventListener("keydown",e=>{const m={ArrowUp:"u",ArrowDown:"d",ArrowLeft:"l",ArrowRight:"r"}[e.key];if(m&&$("#snk").classList.contains("on")){e.preventDefault();sDir(m)}});
+$("#sr").onclick=sInit;
+let xT,lv=1;
+
+/* Puissance 4 (2 joueurs) */
+let c4,ct,co;
+const cN=()=>ct==="r"?"Rouge 🔴":"Jaune 🟡";
+const cInfo=t=>$("#cinfo").textContent=t||"Tour : "+cN();
+function cInit(){c4=Array(42).fill("");ct="r";co=false;cInfo();cDraw()}
+function cDraw(){const b=$("#cb");b.innerHTML="";c4.forEach((v,i)=>{const x=document.createElement("button");if(v)x.className=v;x.onclick=()=>cDrop(i%7);b.appendChild(x)})}
+function cWin(){for(let r=0;r<6;r++)for(let k=0;k<7;k++){const v=c4[r*7+k];if(!v)continue;for(const[dy,dx]of[[0,1],[1,0],[1,1],[1,-1]]){let n=1;while(n<4){const rr=r+dy*n,kk=k+dx*n;if(rr<0||rr>5||kk<0||kk>6||c4[rr*7+kk]!==v)break;n++}if(n===4)return true}}return false}
+function cDrop(col){if(co)return;for(let r=5;r>=0;r--)if(!c4[r*7+col]){c4[r*7+col]=ct;cDraw();if(cWin()){co=true;return cInfo(cN()+" a gagné ! 🎉")}if(c4.every(x=>x)){co=true;return cInfo("Match nul")}ct=ct==="r"?"y":"r";return cInfo()}}
+$("#cr").onclick=cInit;
+
+/* Pierre-feuille-ciseaux */
+let ps;const pe=["✊","✋","✌️"];
+function pScore(){$("#pscore").textContent="Toi "+ps[0]+" – "+ps[1]+" Ordi"}
+function pInit(){ps=[0,0];$("#pinfo").textContent="Fais ton choix !";pScore()}
+document.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{const a=+b.dataset.p,o=Math.floor(Math.random()*3),r=(a-o+3)%3;
+if(r===1)ps[0]++;if(r===2)ps[1]++;$("#pinfo").textContent=pe[a]+" contre "+pe[o]+" : "+(r===0?"égalité":r===1?"tu gagnes ! 🎉":"l’ordi gagne 🤖");pScore()});
+
+/* Duel de clics (2 joueurs) */
+let dn,dr,dtm;
+function dShow(){$("#d1").textContent="Joueur 1 : "+dn[0];$("#d2").textContent="Joueur 2 : "+dn[1]}
+function dInit(){dn=[0,0];dr=false;dShow();$("#dinfo").textContent="Appuyez sur Départ"}
+$("#dgo").onclick=()=>{clearInterval(xT);dn=[0,0];dr=true;dtm=10;dShow();$("#dinfo").textContent="⏱ 10 s";
+xT=setInterval(()=>{dtm--;$("#dinfo").textContent="⏱ "+dtm+" s";if(dtm<=0){clearInterval(xT);dr=false;$("#dinfo").textContent=dn[0]===dn[1]?"Égalité ! "+dn[0]+" clics":"Joueur "+(dn[0]>dn[1]?1:2)+" gagne ! 🎉"}},1000)};
+$("#d1").onclick=()=>{if(dr){dn[0]++;dShow()}};$("#d2").onclick=()=>{if(dr){dn[1]++;dShow()}};
+
+/* Taupe */
+let ws,wt,wm;
+function wDraw(){$("#wb").innerHTML="";for(let i=0;i<9;i++){const b=document.createElement("button");b.textContent=i===wm?"🐹":"🕳️";b.onclick=()=>{if(i===wm&&wt>0){ws++;wm=-1;$("#winfo").textContent="Score : "+ws;wDraw()}};$("#wb").appendChild(b)}}
+function wInit(){clearInterval(xT);ws=0;wt=[18,25,36][lv];wm=-1;wDraw();$("#winfo").textContent="Score : 0";
+xT=setInterval(()=>{wt--;if(wt<=0){clearInterval(xT);wm=-1;wDraw();$("#winfo").textContent="Fini ! Score : "+ws+" · 🏆 "+best("mole",ws);return}wm=Math.floor(Math.random()*9);wDraw()},[1100,800,550][lv])}
+$("#wr").onclick=wInit;
+document.querySelectorAll(".spd").forEach(s=>s.onchange=()=>{lv=+s.value;document.querySelectorAll(".spd").forEach(x=>x.value=lv);if($("#snk").classList.contains("on"))sInit();else wInit()});
+
+/* Navigation (bouton retour du téléphone) */
+function go(g){location.hash=g==="home"?"":g}
+function route(){const g=location.hash.slice(1)||"home";on(document.querySelector("section#"+g)?g:"home")}
+window.onhashchange=route;if(location.hash)route();
+$("#bh").onclick=()=>go("home");
+
+/* Records */
+function best(k,v,low){try{const o=+localStorage.getItem("b_"+k)||0;if(v!=null&&(!o||(low?v<o:v>o))){localStorage.setItem("b_"+k,v);return v}return o}catch(e){return v}}
+
+/* Morpion 2 joueurs */
+let t2,t2p;$("#t2").onchange=tInit;
+
+/* Swipe Snake */
+let tx0,ty0;const cv=$("#sc");
+cv.addEventListener("touchstart",e=>{tx0=e.touches[0].clientX;ty0=e.touches[0].clientY},{passive:true});
+cv.addEventListener("touchend",e=>{const t=e.changedTouches[0],dx=t.clientX-tx0,dy=t.clientY-ty0;if(Math.max(Math.abs(dx),Math.abs(dy))>20)sDir(Math.abs(dx)>Math.abs(dy)?(dx>0?"r":"l"):(dy>0?"d":"u"))});
+
+/* Musique et sons (générés, aucun fichier) */
+const TR=[{n:"Joyeux",m:[262,330,392,330,294,349,440,349,262,330,392,523,494,392,330,294],t:230,w:"triangle"},{n:"Aventure",m:[220,262,330,262,220,262,392,349,220,262,330,440,392,330,262,247],t:180,w:"square"},{n:"Zen",m:[262,392,330,392,294,440,349,440,262,392,330,523,494,392,349,330],t:420,w:"sine"}];
+let AC,mu=0,sfx=1,mT,mi=0;
+const ac=()=>{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume()};
+function tone(f,d,w,v){if(!AC)return;const o=AC.createOscillator(),g=AC.createGain();o.type=w;o.frequency.value=f;g.gain.setValueAtTime(v,AC.currentTime);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d)}
+const fx=a=>{if(sfx&&AC)a.forEach(([f,d],i)=>setTimeout(()=>tone(f,d,"square",.06),i*90))};
+function mPlay(){clearInterval(mT);if(!mu)return;const T=TR[mu-1];mT=setInterval(()=>{const n=T.m[mi++%16];tone(n,T.t/1000*.9,T.w,.05);if(mi%4===1)tone(n/2,T.t/1000*3,"sine",.04)},T.t)}
+$("#bm").onclick=()=>{ac();mu=(mu+1)%4;$("#bm").textContent=mu?"🎵 "+TR[mu-1].n:"🎵 Off";mPlay()};
+$("#bs").onclick=()=>{sfx=!sfx;$("#bs").textContent=sfx?"🔊":"🔇"};
+document.addEventListener("visibilitychange",()=>document.hidden?clearInterval(mT):mPlay());
+document.addEventListener("click",e=>{ac();if(e.target.closest("button")&&e.target.id!=="bm")fx([[660,.05]])});
+new MutationObserver(ms=>{for(const m of ms){const t=m.target.nodeType===1?m.target:m.target.parentElement;if(t&&t.classList&&t.classList.contains("info")){const s=t.textContent;if(s.includes("🎉"))fx([[523,.1],[659,.1],[784,.25]]);else if(s.includes("Perdu")||s.includes("🤖"))fx([[300,.15],[200,.35]])}}}).observe($("main"),{childList:true,subtree:true,charact
