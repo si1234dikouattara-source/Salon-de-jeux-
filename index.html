@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#6c4cf5"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
-<title>Salon de jeux</title>
+<title>Salon de jeux – Mini-jeux gratuits en ligne : Morpion, Snake, Puissance 4, Ludo</title>
+<meta name="description" content="Joue gratuitement à 10 mini-jeux en ligne sans inscription : Morpion, Snake, Puissance 4, Memory, Petits chevaux (Ludo) et plus, seul ou entre amis.">
 <style>
 :root{--bg:#f6f4ff;--fg:#1d1b2e;--card:#fff;--muted:#6b6880;--ac:#6c4cf5;--ok:#1f9d55;--line:#e1ddf5;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -41,6 +42,10 @@ input{font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line);
 body{-webkit-tap-highlight-color:transparent;touch-action:manipulation}button{touch-action:manipulation;user-select:none}input[type=checkbox]{width:auto}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:8px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:8px 0 12px;z-index:5}.bar button{background:var(--card);border:1px solid var(--line);color:var(--fg);border-radius:10px;padding:6px 10px;font:inherit;cursor:pointer}
 #lring{position:relative;width:300px;height:300px;margin:10px auto;max-width:100%}.lc{position:absolute;width:20px;height:20px;border-radius:50%;background:var(--card);border:1px solid var(--line);transform:translate(-50%,-50%)}.lp{position:absolute;width:16px;height:16px;border-radius:50%;transform:translate(-50%,-50%);border:2px solid #fff;box-shadow:0 0 0 1px #0006}
+.txt{margin-top:28px}.txt h2{font-size:20px;margin:22px 0 6px}.txt p,.txt li{color:var(--muted)}.txt details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0}.txt summary{cursor:pointer;font-weight:600;color:var(--fg)}
+.rules{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:10px 0;font-size:15px;color:var(--muted)}
+.links{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:12px}.links a{color:var(--ac)}
+#ck{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px));display:none;z-index:50;font-size:14px}#ck .r{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 footer{margin-top:30px;color:var(--muted);font-size:13px;text-align:center}
 </style>
 </head>
@@ -62,27 +67,42 @@ footer{margin-top:30px;color:var(--muted);font-size:13px;text-align:center}
 <button class="card" data-g="mole"><b>🐹</b><span>Taupe</span><small>1 joueur</small></button>
 <button class="card" data-g="ludo"><b>🎲</b><span>Petits chevaux</span><small>2 à 4 joueurs</small></button>
 </div>
-<footer>Ajoute tes propres jeux dans ce dépôt ✨</footer>
+<div class="txt">
+<h2>Bienvenue dans le Salon de jeux</h2>
+<p>Le Salon de jeux réunit des mini-jeux gratuits, sans inscription ni téléchargement. Tout fonctionne dans ton navigateur, sur téléphone, tablette ou ordinateur. Choisis un jeu, joue seul contre l'ordinateur ou invite un ami sur le même écran.</p>
+<h2>Nos jeux</h2>
+<p><strong>Jeux de réflexion :</strong> Morpion, Puissance 4 et Memory entraînent la logique et la mémoire. <strong>Jeux d'adresse :</strong> Snake, Taupe et Réflexes testent ta vitesse. <strong>Jeux entre amis :</strong> Petits chevaux (Ludo), Duel de clics, Puissance 4 et Morpion à deux se jouent à plusieurs sur le même appareil.</p>
+<h2>Questions fréquentes</h2>
+<details><summary>Est-ce vraiment gratuit ?</summary><p>Oui, tous les jeux sont gratuits et sans achat intégré.</p></details>
+<details><summary>Faut-il créer un compte ?</summary><p>Non. Tes meilleurs scores sont gardés dans ton navigateur, sur ton appareil.</p></details>
+<details><summary>Comment jouer à plusieurs ?</summary><p>Les jeux marqués « 2 joueurs » ou « 2 à 4 joueurs » se jouent à tour de rôle sur le même écran.</p></details>
+<details><summary>Comment couper la musique ?</summary><p>Utilise les boutons 🎵 et 🔊 en haut de la page pour changer de musique ou couper les sons.</p></details>
+<details><summary>Peut-on jouer sur téléphone ?</summary><p>Oui, le site est adapté aux écrans tactiles. Snake se contrôle même en glissant le doigt.</p></details>
+</div>
+<div class="links"><a href="a-propos.html">À propos</a><a href="contact.html">Contact</a><a href="confidentialite.html">Confidentialité</a><a href="conditions.html">Conditions</a></div>
+<footer>© 2026 Salon de jeux – Jeux gratuits en ligne</footer>
+
 </section>
 
-<section id="ttt"><button class="ghost back">← Retour</button><h2>Morpion</h2><label><input type="checkbox" id="t2"> 2 joueurs</label><div class="info" id="tinfo"></div><div class="board" id="tb"></div><p><button class="btn" id="tr">Rejouer</button></p></section>
+<section id="ttt"><button class="ghost back">← Retour</button><h2>Morpion</h2><div class="rules">📖 Aligne 3 symboles en ligne, colonne ou diagonale. Tu joues ❌ ; l'ordinateur joue ⭕, ou coche « 2 joueurs » pour jouer à deux.</div><label><input type="checkbox" id="t2"> 2 joueurs</label><div class="info" id="tinfo"></div><div class="board" id="tb"></div><p><button class="btn" id="tr">Rejouer</button></p></section>
 
-<section id="mem"><button class="ghost back">← Retour</button><h2>Memory</h2><div class="info" id="minfo"></div><div class="mem" id="mb"></div><p><button class="btn" id="mr">Rejouer</button></p></section>
+<section id="mem"><button class="ghost back">← Retour</button><h2>Memory</h2><div class="rules">📖 Retourne deux cartes à la fois et trouve les 8 paires avec le moins de coups possible.</div><div class="info" id="minfo"></div><div class="mem" id="mb"></div><p><button class="btn" id="mr">Rejouer</button></p></section>
 
-<section id="num"><button class="ghost back">← Retour</button><h2>Plus ou moins</h2><p>Un nombre entre 1 et 100 est caché.</p><input id="ni" type="number" inputmode="numeric" min="1" max="100"> <button class="btn" id="ng">Valider</button><div class="info" id="ninfo"></div><button class="ghost" id="nr">Nouvelle partie</button></section>
+<section id="num"><button class="ghost back">← Retour</button><h2>Plus ou moins</h2><div class="rules">📖 Un nombre entre 1 et 100 est caché. Propose un nombre, le jeu te dit « plus grand » ou « plus petit ».</div><p>Un nombre entre 1 et 100 est caché.</p><input id="ni" type="number" inputmode="numeric" min="1" max="100"> <button class="btn" id="ng">Valider</button><div class="info" id="ninfo"></div><button class="ghost" id="nr">Nouvelle partie</button></section>
 
-<section id="rxg"><button class="ghost back">← Retour</button><h2>Réflexes</h2><div id="rx"></div><div class="info" id="rinfo"></div></section>
+<section id="rxg"><button class="ghost back">← Retour</button><h2>Réflexes</h2><div class="rules">📖 Clique sur la zone quand elle passe au vert. Si tu cliques trop tôt, tu recommences. Ton temps est en millisecondes.</div><div id="rx"></div><div class="info" id="rinfo"></div></section>
 
-<section id="snk"><button class="ghost back">← Retour</button><h2>Snake</h2><label>Vitesse <select class="spd"><option value="0">Lent</option><option value="1" selected>Normal</option><option value="2">Rapide</option></select></label><div class="info" id="sinfo">Score : 0</div><canvas id="sc" width="280" height="280"></canvas><div class="pad"><span></span><button data-d="u">↑</button><span></span><button data-d="l">←</button><button data-d="d">↓</button><button data-d="r">→</button></div><p><button class="btn" id="sr">Rejouer</button></p></section>
-<section id="c4"><button class="ghost back">← Retour</button><h2>Puissance 4</h2><div class="info" id="cinfo"></div><div class="c4" id="cb"></div><p><button class="btn" id="cr">Rejouer</button></p></section>
+<section id="snk"><button class="ghost back">← Retour</button><h2>Snake</h2><div class="rules">📖 Dirige le serpent avec les flèches, les boutons ou en glissant le doigt. Mange les carrés rouges, évite les murs et ta queue.</div><label>Vitesse <select class="spd"><option value="0">Lent</option><option value="1" selected>Normal</option><option value="2">Rapide</option></select></label><div class="info" id="sinfo">Score : 0</div><canvas id="sc" width="280" height="280"></canvas><div class="pad"><span></span><button data-d="u">↑</button><span></span><button data-d="l">←</button><button data-d="d">↓</button><button data-d="r">→</button></div><p><button class="btn" id="sr">Rejouer</button></p></section>
+<section id="c4"><button class="ghost back">← Retour</button><h2>Puissance 4</h2><div class="rules">📖 Chacun son tour, fais tomber un jeton. Le premier qui aligne 4 jetons gagne.</div><div class="info" id="cinfo"></div><div class="c4" id="cb"></div><p><button class="btn" id="cr">Rejouer</button></p></section>
 
-<section id="rps"><button class="ghost back">← Retour</button><h2>Pierre-feuille-ciseaux</h2><div class="row"><button data-p="0">✊</button><button data-p="1">✋</button><button data-p="2">✌️</button></div><div class="info" id="pinfo"></div><div id="pscore"></div></section>
+<section id="rps"><button class="ghost back">← Retour</button><h2>Pierre-feuille-ciseaux</h2><div class="rules">📖 Choisis pierre, feuille ou ciseaux. La pierre bat les ciseaux, les ciseaux battent la feuille, la feuille bat la pierre.</div><div class="row"><button data-p="0">✊</button><button data-p="1">✋</button><button data-p="2">✌️</button></div><div class="info" id="pinfo"></div><div id="pscore"></div></section>
 
-<section id="duel"><button class="ghost back">← Retour</button><h2>Duel de clics</h2><p>Deux joueurs sur le même écran : 10 secondes pour taper le plus vite !</p><div class="duel"><button id="d1"></button><button id="d2"></button></div><div class="info" id="dinfo"></div><button class="btn" id="dgo">Départ</button></section>
+<section id="duel"><button class="ghost back">← Retour</button><h2>Duel de clics</h2><div class="rules">📖 Deux joueurs sur le même écran : appuyez chacun sur votre bouton le plus vite possible pendant 10 secondes.</div><p>Deux joueurs sur le même écran : 10 secondes pour taper le plus vite !</p><div class="duel"><button id="d1"></button><button id="d2"></button></div><div class="info" id="dinfo"></div><button class="btn" id="dgo">Départ</button></section>
 
-<section id="mole"><button class="ghost back">← Retour</button><h2>Taupe</h2><label>Vitesse <select class="spd"><option value="0">Lent</option><option value="1" selected>Normal</option><option value="2">Rapide</option></select></label><div class="info" id="winfo"></div><div class="board" id="wb"></div><p><button class="btn" id="wr">Rejouer</button></p></section>
-<section id="ludo"><button class="ghost back">← Retour</button><h2>Petits chevaux (Ludo)</h2><label>Joueurs <select id="ln"><option>2</option><option selected>3</option><option>4</option></select></label><p style="color:var(--muted);margin:6px 0">Un 6 fait sortir un pion et rejouer. Chaque pion fait un tour complet. Tomber sur un adversaire le renvoie à la base.</p><div id="lring"></div><div class="info" id="linfo"></div><div class="row" id="lact"></div><p><button class="btn" id="ldice">🎲 Lancer le dé</button> <button class="ghost" id="lr">Rejouer</button></p><div id="lst"></div></section>
+<section id="mole"><button class="ghost back">← Retour</button><h2>Taupe</h2><div class="rules">📖 Tape sur les taupes dès qu'elles apparaissent. Plus tu en touches, plus ton score monte.</div><label>Vitesse <select class="spd"><option value="0">Lent</option><option value="1" selected>Normal</option><option value="2">Rapide</option></select></label><div class="info" id="winfo"></div><div class="board" id="wb"></div><p><button class="btn" id="wr">Rejouer</button></p></section>
+<section id="ludo"><button class="ghost back">← Retour</button><h2>Petits chevaux (Ludo)</h2><div class="rules">📖 Un 6 fait sortir un pion et te fait rejouer. Chaque pion fait un tour complet. Tomber sur un adversaire le renvoie à la base. Le premier qui ramène ses 2 pions gagne.</div><label>Joueurs <select id="ln"><option>2</option><option selected>3</option><option>4</option></select></label><p style="color:var(--muted);margin:6px 0">Un 6 fait sortir un pion et rejouer. Chaque pion fait un tour complet. Tomber sur un adversaire le renvoie à la base.</p><div id="lring"></div><div class="info" id="linfo"></div><div class="row" id="lact"></div><p><button class="btn" id="ldice">🎲 Lancer le dé</button> <button class="ghost" id="lr">Rejouer</button></p><div id="lst"></div></section>
 </main>
+<div id="ck"><p style="margin:0">Ce site utilise des cookies, notamment pour afficher des publicités. Tu peux accepter ou refuser les annonces personnalisées. <a href="confidentialite.html">En savoir plus</a></p><div class="r"><button class="btn" id="cka">Accepter</button><button class="ghost" id="ckr" style="margin:0">Refuser</button></div></div>
 <script>
 const $=s=>document.querySelector(s);
 const on=g=>{document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===g));clearInterval(sT);clearInterval(xT);if(g==="ttt")tInit();if(g==="mem")mInit();if(g==="num")nInit();if(g==="rxg")rInit();if(g==="snk")sInit();if(g==="c4")cInit();if(g==="rps")pInit();if(g==="duel")dInit();if(g==="mole")wInit();if(g==="ludo")lInit();window.scrollTo(0,0)};
@@ -205,4 +225,36 @@ $("#bm").onclick=()=>{ac();mu=(mu+1)%4;$("#bm").textContent=mu?"🎵 "+TR[mu-1].
 $("#bs").onclick=()=>{sfx=!sfx;$("#bs").textContent=sfx?"🔊":"🔇"};
 document.addEventListener("visibilitychange",()=>document.hidden?clearInterval(mT):mPlay());
 document.addEventListener("click",e=>{ac();if(e.target.closest("button")&&e.target.id!=="bm")fx([[660,.05]])});
-new MutationObserver(ms=>{for(const m of ms){const t=m.target.nodeType===1?m.target:m.target.parentElement;if(t&&t.classList&&t.classList.contains("info")){const s=t.textContent;if(s.includes("🎉"))fx([[523,.1],[659,.1],[784,.25]]);else if(s.includes("Perdu")||s.includes("🤖"))fx([[300,.15],[200,.35]])}}}).observe($("main"),{childList:true,subtree:true,charact
+new MutationObserver(ms=>{for(const m of ms){const t=m.target.nodeType===1?m.target:m.target.parentElement;if(t&&t.classList&&t.classList.contains("info")){const s=t.textContent;if(s.includes("🎉"))fx([[523,.1],[659,.1],[784,.25]]);else if(s.includes("Perdu")||s.includes("🤖"))fx([[300,.15],[200,.35]])}}}).observe($("main"),{childList:true,subtree:true,characterData:true});
+
+/* Petits chevaux (2 à 4 joueurs) */
+const LC=["#e5484d","#3b82f6","#22a559","#f5c518"],LN=["Rouge","Bleu","Vert","Jaune"];
+let lp,lN,lt,ld,lover;
+const lS=p=>p*(24/lN|0);
+function lMsg(t){$("#linfo").innerHTML=t||"<span style='color:"+LC[lt]+"'>●</span> "+LN[lt]+" : lance le dé"}
+function lXY(i){const a=i/24*2*Math.PI-Math.PI/2;return[150+130*Math.cos(a),150+130*Math.sin(a)]}
+function lInit(){lN=+$("#ln").value;lp=Array.from({length:lN},()=>[-1,-1]);lt=0;ld=0;lover=false;$("#lact").innerHTML="";lMsg();lDraw()}
+function lDraw(){let h="";for(let i=0;i<24;i++){const[x,y]=lXY(i);const s=[...Array(lN).keys()].find(p=>lS(p)===i);h+=`<i class="lc" style="left:${x}px;top:${y}px;${s!==undefined?"background:"+LC[s]+"66":""}"></i>`}
+lp.forEach((a,p)=>a.forEach((q,k)=>{if(q>=0&&q<24){const[x,y]=lXY((lS(p)+q)%24);h+=`<i class="lp" style="left:${x+k*6-3}px;top:${y}px;background:${LC[p]}"></i>`}}));
+$("#lring").innerHTML=h;
+$("#lst").innerHTML=lp.map((a,p)=>`<span style="color:${LC[p]}">●</span> ${LN[p]} : base ${a.filter(q=>q<0).length} · arrivés ${a.filter(q=>q===24).length}`).join("<br>")}
+$("#ldice").onclick=()=>{if(ld||lover)return;ld=1+Math.floor(Math.random()*6);
+const m=lp[lt].map((q,k)=>q<0?(ld===6?k:-1):(q<24&&q+ld<=24?k:-1)).filter(k=>k>=0);
+if(!m.length){lMsg(LN[lt]+" a fait 🎲 "+ld+" : aucun coup");ld=0;lt=(lt+1)%lN;setTimeout(()=>{if(!ld&&!lover)lMsg()},1000);return}
+lMsg(LN[lt]+" a fait 🎲 "+ld+" : choisis un pion");$("#lact").innerHTML="";
+m.forEach(k=>{const b=document.createElement("button");b.className="btn";b.textContent="Pion "+(k+1)+(lp[lt][k]<0?" (sortir)":" (avancer)");b.onclick=()=>lMove(k);$("#lact").appendChild(b)})};
+function lMove(k){const p=lt;lp[p][k]=lp[p][k]<0?0:lp[p][k]+ld;const q=lp[p][k];
+if(q<24){const a=(lS(p)+q)%24;lp.forEach((o,i)=>{if(i!==p)o.forEach((r,j)=>{if(r>=0&&r<24&&(lS(i)+r)%24===a)o[j]=-1})})}
+$("#lact").innerHTML="";const again=ld===6;ld=0;lDraw();
+if(lp[p].every(x=>x===24)){lover=true;return lMsg(LN[p]+" a gagné ! 🎉")}
+if(!again)lt=(lt+1)%lN;lMsg()}
+$("#ln").onchange=lInit;$("#lr").onclick=lInit;
+
+/* Consentement cookies */
+(function(){const b=document.getElementById("ck");let v;try{v=localStorage.getItem("consent")}catch(e){}
+if(!v)b.style.display="block";
+const set=x=>{try{localStorage.setItem("consent",x)}catch(e){}b.style.display="none"};
+document.getElementById("cka").onclick=()=>set("yes");document.getElementById("ckr").onclick=()=>set("no")})();
+</script>
+</body>
+</html>
